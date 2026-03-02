@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美国线特价船期 | 实时更新</title>
+    <!-- 引入样式库，让页面更美观 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #0d6efd;
+        }
+        .update-time {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .price-table {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .special-price {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 页面头部 -->
+        <div class="header">
+            <h1 class="text-primary">美国线特价船期价格表</h1>
+            <p class="update-time">最后更新时间：<span id="lastUpdate"></span></p>
+        </div>
+
+        <!-- 价格表格 -->
+        <div class="price-table">
+            <table class="table table-hover table-bordered">
+                <thead class="table-primary">
+                    <tr>
+                        <th>船公司</th>
+                        <th>起运港</th>
+                        <th>目的港</th>
+                        <th>截关日</th>
+                        <th>开船日</th>
+                        <th>时效(天)</th>
+                        <th>特价(USD)</th>
+                        <th>有效期至</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody id="priceTableBody">
+                    <!-- 数据会从JSON文件动态加载 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 引入JS库 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 加载价格数据
+        fetch('price-data.json')
+            .then(response => {
+                if (!response.ok) throw new Error("数据文件加载失败");
+                return response.json();
+            })
+            .then(data => {
+                // 更新最后修改时间
+                document.getElementById('lastUpdate').textContent = data.lastUpdate;
+                
+                // 渲染价格表格
+                const tableBody = document.getElementById('priceTableBody');
+                data.prices.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${item.shipCompany}</td>
+                        <td>${item.departurePort}</td>
+                        <td>${item.destinationPort}</td>
+                        <td>${item.closeDate}</td>
+                        <td>${item.sailDate}</td>
+                        <td>${item.deliveryTime}</td>
+                        <td class="special-price">${item.specialPrice}</td>
+                        <td>${item.validUntil}</td>
+                        <td>${item.remark || '-'}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            })
+            .catch(error => {
+                console.error("加载失败:", error);
+                document.getElementById('priceTableBody').innerHTML = `
+                    <tr>
+                        <td colspan="9" class="text-center text-danger">数据加载失败，请联系管理员更新价格文件</td>
+                    </tr>
+                `;
+            });
+    </script>
+</body>
+</html>

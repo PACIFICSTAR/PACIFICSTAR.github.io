@@ -1,0 +1,38 @@
+{
+    "lastUpdate": "2026-03-02",
+    "prices": [
+        {
+            "shipCompany": "EMC",
+            "departurePort": "SHANGHAI",
+            "destinationPort": "LOS ANGELES",
+            "closeDate": "周四",
+            "sailDate": "周日",
+            "deliveryTime": 15,
+            "specialPrice": "1950",
+            "validUntil": "2026-03-14",
+            "remark": "直达船，仓位充足"
+        },
+        {
+            "shipCompany": "OOCL",
+            "departurePort": "SHANGHAI",
+            "destinationPort": "LONG BEACH",
+            "closeDate": "周五，周一",
+            "sailDate": "周二，周四",
+            "deliveryTime": 14,
+            "specialPrice": "1950",
+            "validUntil": "2026-03-14",
+            "remark": "电商特价"
+        },
+        {
+            "shipCompany": "MSK",
+            "departurePort": "SHANGHAI",
+            "destinationPort": "LOS ANGELES",
+            "closeDate": "周二",
+            "sailDate": "周五",
+            "deliveryTime": 15,
+            "specialPrice": "1600",
+            "validUntil": "2026-03-10 单航次",
+            "remark": "电商特价，有甩柜风险"
+        }
+    ]
+}
